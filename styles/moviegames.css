@@ -24,9 +24,7 @@ header {
     font-family: var(--heading-font);
     text-align: center;
     padding: 1rem 3rem;
-    @media screen and (max-width:640px) {
-        padding: 0.75rem 1rem;
-    }
+    
    & .logo {
         align-items: center;
         gap: 0.75rem;
@@ -37,14 +35,7 @@ header {
         font-size: 2rem;
         text-align: right;
         font-family: var(--heading-font);
-        @media screen and (max-width:640px) {
-            font-size: 1.5rem;
-            width: auto;
-            & img {
-                width: 40px;
-                height: 40px;
-            }
-        }
+
        & img {
             width: 52px;
             height: 52px;
@@ -54,6 +45,20 @@ header {
             color: var(--text);
            & .highlight {
                 color: var(--card-sand-sections);
+            }
+        }
+    }
+    @media screen and (max-width:640px) {
+        padding: 0.75rem 1rem;
+
+        & .logo {
+            font-size: 1.5rem;
+            width: auto;
+
+            & img {
+                width: 40px;
+                height: 40px;
+                flex: 0 0 40px;
             }
         }
     }
@@ -137,14 +142,7 @@ footer {
     margin-top: auto;
     padding: 1.25rem 1rem;
     font-size: 1rem;
-    @media screen and (max-width:640px) {
-        display: flex;
-        justify-content: center;
-        text-align: center;
-        gap: 0.35rem;
-        overflow: hidden;
-        font-size: 0.8rem;
-    }
+    
    & p {
         display: flex;
         justify-content: center;
@@ -153,6 +151,16 @@ footer {
         flex-wrap: wrap;
         white-space: normal;
    }
+   @media screen and (max-width:640px) {
+        display: block;
+        font-size: 0.8rem;
+
+        & p {
+            width: 100%;
+            gap: 0.35rem;
+            line-height: 1.8;
+        }
+    }
    & img {
         width: 20px;
         height: 20px;
@@ -177,6 +185,7 @@ main {
     margin: 0 auto;
     padding: 4rem 2.5rem;
     text-align: center;
+    
 
     & h2 {
         margin-bottom: 1rem;
@@ -188,6 +197,7 @@ main {
         max-width: 850px;
         margin: 0 auto 2.5rem;
         line-height: 1.75;
+        overflow-wrap: break-word;
     }
 
     & .about-images {
@@ -233,7 +243,18 @@ main {
                 box-sizing: border-box;
             }
         }
-        @media screen and (max-width:640px) {
+    }
+    @media screen and (max-width:640px) {
+        width: 100%;
+        padding: 2.5rem 1rem;
+
+        & h2 {
+            font-size: 2rem;
+        }
+        & > p {
+            margin-bottom: 2rem;
+        }
+        & .about-images {
             flex-direction: column;
             align-items: center;
 
@@ -243,7 +264,7 @@ main {
                 height: 300px;
 
                 & img {
-                    height: 100%;
+                    height: 85%;
                 }
             }
         }
@@ -253,29 +274,34 @@ main {
     width: 100%;
     height: 400px;
     overflow: hidden;
-
+    @media screen and (max-width:640px) {
+        height: 220px;
+    }
     & img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: center;
     }
-    @media screen and (max-width:640px) {
-        height: 220px;
-    }
+    
 }
 /*Form*/
 
 .feed {
     max-width: 700px;
+    width: 100%;
     margin: 0 auto;
     padding: 0.5rem 1.25rem 4rem;
     justify-self: center;
     text-align: center;
+    @media screen and (max-width:640px) {
+        padding: 0.5rem 1rem 3rem;
+    }
 
    & p {
         margin-bottom: 1.25rem;
         line-height: 1.7;
+        overflow-wrap: break-word;
     }
 
    & button {
@@ -343,36 +369,7 @@ dialog {
         color: var(--text);
         display: grid;
         margin-bottom: 2rem;
-        @media screen and (max-width:640px) {
-            width: 100%;
-            padding: 1rem;
-            box-sizing: border-box;
-            margin: 0 auto;
-            max-width: 100%;
-            margin-bottom: 1rem;
-
-           & label{
-                font-size: 1rem;
-            }
-           & input, & textarea{
-                font-size: 1rem;
-                padding: 1rem;
-                box-sizing: border-box;
-                width: 100%;
-                margin-bottom: 1rem;
-            }
-           & textarea{
-                resize: vertical;
-                min-height: 120px;
-            }
-           & input[type="submit"]{
-                font-size: 1rem;
-                padding: 1rem;
-                box-sizing: border-box;
-                width: 100%;
-                cursor: pointer;
-            }
-        }
+        
 
        & label {
             display: grid;
@@ -408,6 +405,36 @@ dialog {
             resize: vertical;
             background-color: #bac2c8;
             font-size: 1rem;
+        }
+        @media screen and (max-width:640px) {
+            width: 100%;
+            padding: 1rem;
+            box-sizing: border-box;
+            margin: 0 auto;
+            max-width: 100%;
+            margin-bottom: 1rem;
+
+           & label{
+                font-size: 1rem;
+            }
+           & input, & textarea{
+                font-size: 1rem;
+                padding: 1rem;
+                box-sizing: border-box;
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+           & textarea{
+                resize: vertical;
+                min-height: 120px;
+            }
+           & input[type="submit"]{
+                font-size: 1rem;
+                padding: 1rem;
+                box-sizing: border-box;
+                width: 100%;
+                cursor: pointer;
+            }
         }
     }
 }

@@ -18,8 +18,8 @@ async function loadAboutImages() {
 
         if (movieResults[0]?.poster_path) {
             images.push({
-                src: `https://image.tmdb.org/t/p/w342${movieResults[0].poster_path}`,
-                alt: movieResults[0].title,
+                src: `https://image.tmdb.org/t/p/w342${movieResults[1].poster_path}`,
+                alt: movieResults[1].title,
             });
         }
         if (gameResults[0]?.background_image) {
@@ -30,8 +30,8 @@ async function loadAboutImages() {
         }
         if (movieResults[7]?.poster_path) {
             images.push({
-                src: `https://image.tmdb.org/t/p/w342${movieResults[7].poster_path}`,
-                alt: movieResults[7].title,
+                src: `https://image.tmdb.org/t/p/w342${movieResults[4].poster_path}`,
+                alt: movieResults[4].title,
             });
         }
 
