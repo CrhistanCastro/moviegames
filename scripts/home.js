@@ -16,7 +16,7 @@ async function loadAboutImages() {
         const gameResults = game.results;
         const images = [];
 
-        if (movieResults[0]?.poster_path) {
+        if (movieResults[1]?.poster_path) {
             images.push({
                 src: `https://image.tmdb.org/t/p/w342${movieResults[1].poster_path}`,
                 alt: movieResults[1].title,
@@ -28,7 +28,7 @@ async function loadAboutImages() {
                 alt: gameResults[0].name,
             });
         }
-        if (movieResults[7]?.poster_path) {
+        if (movieResults[4]?.poster_path) {
             images.push({
                 src: `https://image.tmdb.org/t/p/w342${movieResults[4].poster_path}`,
                 alt: movieResults[4].title,
