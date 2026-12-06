@@ -87,8 +87,8 @@ export async function loadTemplate(path) {
 }
 
 export async function loadHeaderFooter() {
-  const headerTemplate = await loadTemplate("/headerfooter/header.html");
-  const footerTemplate = await loadTemplate("/headerfooter/footer.html");
+  const headerTemplate = await loadTemplate("../headerfooter/header.html");
+  const footerTemplate = await loadTemplate("../headerfooter/footer.html");
 
   const headerElement = document.querySelector("#main-header");
   const footerElement = document.querySelector("#main-footer");
