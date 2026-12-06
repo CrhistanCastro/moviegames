@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../images/favicon.ico">
+    <title>MovieGames | Movie Page</title>
+    <meta name="description" content="A place to search for and discover movies.">
+    <meta name="author" content="Crhistan Castro">
+    <meta property="og:title" content="MovieGames page">
+    <meta property="og:description" content="A Page about my MovieGames project">
+    <meta property="og:image" content="https://crhistancastro.github.io/moviegames/images/logo.svg">
+    <meta property="og:url" content="https://crhistancastro.github.io/moviegames/">
+    <link rel="stylesheet" href="../styles/normalize.css">
+    <link rel="stylesheet" href="../styles/moviegames.css">
+    <script src="../scripts/movies.js" type="module"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald&family=Outfit:wght@100&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="divider" id="main-header"></header>
+    <main class="catalog-page">
+        <section class="catalog-heading">
+            <h1>Movies</h1>
+            <form id="movie-search" class="catalog-search">
+                <label class="sr-only" for="movie-query">Search movies</label>
+                <input id="movie-query" name="query" type="search" placeholder="Search movies">
+                <button type="submit">Search</button>
+            </form>
+            <button id="movie-favorites-toggle" class="favorites-toggle" type="button"
+                aria-expanded="false" aria-controls="movie-favorites-panel">Show favorite movies</button>
+        </section>
+        <section id="movie-favorites-panel" class="favorites-section" aria-labelledby="movie-favorites-title" hidden>
+            <h2 id="movie-favorites-title">Favorite Movies</h2>
+            <p id="movie-favorites-empty" class="favorites-empty">You have no favorite movies yet.</p>
+            <div id="movie-favorites-grid" class="catalog-grid" aria-live="polite"></div>
+        </section>
+        <p id="movie-status" class="catalog-status"></p>
+        <section id="movie-grid" class="catalog-grid" aria-live="polite"></section>
+        <nav id="movie-pagination" class="catalog-pagination" aria-label="Movie result pages"></nav>
+        <dialog id="movie-dialog" class="catalog-dialog">
+            <button id="movie-dialog-close" class="dialog-close" type="button" aria-label="Close details">X</button>
+            <div id="movie-detail"></div>
+        </dialog>
+    </main>
+    <footer id="main-footer"></footer>
+</body>
+</html>
