@@ -87,14 +87,26 @@ export async function loadTemplate(path) {
 }
 
 export async function loadHeaderFooter() {
-  const headerTemplate = await loadTemplate("/headerfooter/header.html");
-  const footerTemplate = await loadTemplate("/headerfooter/footer.html");
+  const projectRoot = new URL("../", import.meta.url);
+  const headerTemplate = await loadTemplate(new URL("../headerfooter/header.html", import.meta.url));
+  const footerTemplate = await loadTemplate(new URL("../headerfooter/footer.html", import.meta.url));
 
   const headerElement = document.querySelector("#main-header");
   const footerElement = document.querySelector("#main-footer");
 
   renderWithTemplate(headerTemplate, headerElement);
   renderWithTemplate(footerTemplate, footerElement);
+
+  [headerElement, footerElement].forEach((container) => {
+    container.querySelectorAll("[href^='/'], [src^='/']").forEach((element) => {
+      ["href", "src"].forEach((attribute) => {
+        const path = element.getAttribute(attribute);
+        if (path?.startsWith("/") && !path.startsWith("//")) {
+          element.setAttribute(attribute, new URL(path.slice(1), projectRoot).href);
+        }
+      });
+    });
+  });
 
   const navButton = document.querySelector('#nav-button');
   const navBar = document.querySelector('#nav-bar');
