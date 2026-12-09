@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../images/favicon.ico">
+    <title>MovieGames | Adaptations Page</title>
+    <meta name="description" content="A place to search for and discover video games that have been adapted into films, and films that have been adapted into video games.">
+    <meta name="author" content="Crhistan Castro">
+    <meta property="og:title" content="MovieGames page">
+    <meta property="og:description" content="A Page about my MovieGames project">
+    <meta property="og:image" content="https://crhistancastro.github.io/moviegames/images/logo.svg">
+    <meta property="og:url" content="https://crhistancastro.github.io/moviegames/">
+    <link rel="stylesheet" href="../styles/normalize.css">
+    <link rel="stylesheet" href="../styles/moviegames.css">
+    <script src="../scripts/adaptations.js" type="module"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald&family=Outfit:wght@100&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="divider" id="main-header"></header>
+    <main class="adaptations-page">
+        <section class="adaptations-heading">
+            <h1>Adaptations</h1>
+            <p>Discover the relationships between movies and video games in both directions.</p>
+        </section>
+
+        <p id="adaptations-status" class="catalog-status" aria-live="polite"></p>
+
+        <section class="adaptations-section" aria-labelledby="movies-to-games-title">
+            <h2 id="movies-to-games-title">Movies adapted into video games</h2>
+            <button id="movies-to-games-favorites-toggle" class="adaptations-favorites-toggle"
+                type="button" aria-expanded="false" aria-controls="movies-to-games-favorites-panel">
+                Show favorite adaptations
+            </button>
+            <div id="movies-to-games-favorites-panel" class="adaptations-favorites-panel" hidden>
+                <h3>Favorite movies adaptations</h3>
+                <p id="movies-to-games-favorites-empty">You have no movies favorite adaptations yet.</p>
+                <div id="movies-to-games-favorites-grid" class="adaptations-grid"></div>
+            </div>
+            <div id="movies-to-games-grid" class="adaptations-grid" aria-live="polite"></div>
+            <nav id="movies-to-games-pagination" class="adaptations-pagination"
+                aria-label="Movies adapted into video games pages"></nav>
+        </section>
+
+        <section class="adaptations-section" aria-labelledby="games-to-movies-title">
+            <h2 id="games-to-movies-title">Video games adapted into movies</h2>
+            <button id="games-to-movies-favorites-toggle" class="adaptations-favorites-toggle"
+                type="button" aria-expanded="false" aria-controls="games-to-movies-favorites-panel">
+                Show favorite adaptations
+            </button>
+            <div id="games-to-movies-favorites-panel" class="adaptations-favorites-panel" hidden>
+                <h3>Favorite video games adaptations</h3>
+                <p id="games-to-movies-favorites-empty">You have no video games favorite adaptations yet.</p>
+                <div id="games-to-movies-favorites-grid" class="adaptations-grid"></div>
+            </div>
+            <div id="games-to-movies-grid" class="adaptations-grid" aria-live="polite"></div>
+            <nav id="games-to-movies-pagination" class="adaptations-pagination"
+                aria-label="Video games adapted into movies pages"></nav>
+        </section>
+
+        <dialog id="adaptation-dialog" class="adaptation-dialog">
+            <button id="adaptation-dialog-close" class="adaptation-dialog-close"
+                type="button" aria-label="Close adaptation details">X</button>
+            <div id="adaptation-detail"></div>
+        </dialog>
+    </main>
+    <footer id="main-footer"></footer>
+</body>
+</html>
